@@ -69,5 +69,7 @@ target_index = int(input("Enter The Index of the Moive: "))
 similarities = n_n.kneighbors([completeDf[target_index]], return_distance=False)
 
 for s in similarities[0]:
-    if s != target_index:
-        print(df.iloc[s])
+    if s == target_index:
+        print(f"\nYour Movie:\n{df.iloc[s]}")
+    else:
+        print(f"\nIndex({s}) Movie:\n{df.iloc[s]}")
